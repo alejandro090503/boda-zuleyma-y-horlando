@@ -874,12 +874,16 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 
   <!-- REGALOS -->
   <section id="regalos" class="on-ink sec rv zh-fr" data-fr="marcos/marco-regalos.jpg" style="text-align:center">
-    <span class="zh-ico zh-ico-solo" style="--ic:url(ic/ic-regalo.svg)" aria-hidden="true"></span>
     <h2 class="heading-sm" data-en="Gifts">Regalos</h2>
     <div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line"></div></div>
-    <p class="zh-gift" data-en="The most beautiful gift will be having you with us on this very special day that God has allowed us to live.">El regalo más hermoso será contar con su presencia en este día tan especial que Dios nos ha permitido vivir.</p>
-    <p class="zh-gift" data-en="If you wish to share an additional gesture with us, we will receive with great love and gratitude any gift that comes from your heart.">Si desean tener un detalle adicional con nosotros, recibiremos con mucho cariño y gratitud cualquier obsequio que nazca de su corazón.</p>
-    <p class="zh-gift" data-en="During our reception we will also have an envelope box for those who prefer to express their love in this way.">Durante nuestra recepción también contaremos con un buzón de sobres para quienes prefieran expresar su cariño de esta manera.</p>
+    <p class="zh-gift" data-en="Your presence will be the most valuable gift on this very special day that God has allowed us to live.">Su presencia será el regalo más valioso en este día tan especial que Dios nos ha permitido vivir.</p>
+    <p class="zh-gift" data-en="If you wish to share an additional gesture with us, we will receive it with much love and gratitude.">Si desean tener un detalle adicional con nosotros, lo recibiremos con mucho amor y gratitud.</p>
+    <img class="zg-art" src="fotos/regalo-caja.jpg" alt="Regalo" loading="lazy">
+    <div class="zg-rule" aria-hidden="true"></div>
+    <p class="zh-gift" data-en="For those who wish to bless the beginning of our new home through a <b class='zg-llu'>Shower of Envelopes,</b> we will have a space especially set aside for it during our reception.">Para quienes deseen bendecir el comienzo de nuestro nuevo hogar a través de una <b class="zg-llu">Lluvia de Sobres,</b> tendremos un espacio especialmente destinado para ello durante nuestra recepción.</p>
+    <img class="zg-art zg-art-s" src="fotos/regalo-sobres.jpg" alt="Sobres" loading="lazy">
+    <div class="zg-rule" aria-hidden="true"></div>
+    <p class="zh-gift" data-en="Thank you for joining us and being part of this beautiful love story written by God.">Gracias por acompañarnos y ser parte de esta hermosa historia de amor escrita por Dios.</p>
     <p class="zh-gift-fin" data-en="With love and gratitude,">Con amor y gratitud,</p>
     <p class="zh-gift-nm">Zuleyma &amp; Horlando</p>
   </section>
@@ -2572,7 +2576,7 @@ body,.wrap{background-color:#fffff0}
 #countdown.fr-full .orn{margin:6px auto!important}
 #countdown.fr-full .cd-plates{transform:scale(.78);transform-origin:50% 0;margin:6px -8% 0!important}
 #countdown.fr-full .cd-wave-top,#countdown.fr-full .cd-wave-bot{display:none}
-#regalos.fr-full{padding:26% 14% 30%!important}
+#regalos.fr-full{padding:24% 13% 42%!important;aspect-ratio:auto!important}
 #regalos.fr-full .zh-gift{font-size:15px!important;line-height:1.55}
 .zh-fr .fr-top{animation:frFloatT 8s ease-in-out infinite}
 .zh-fr .fr-bot{animation:frFloatB 9s ease-in-out infinite -3s}
@@ -2748,6 +2752,14 @@ body,.wrap{background-color:#fffff0}
 #compromiso.on .zv-cta{opacity:.55}
 @media(prefers-reduced-motion:reduce){.zv-cta .zv-ic{animation:none}}
 #album .album-aviso{margin-bottom:22px}
+
+/* regalos: bloques con caja, lluvia de sobres y despedida */
+.zg-art{display:block;width:min(150px,44%);height:auto;margin:14px auto 0;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+.zg-art-s{width:min(190px,56%)}
+.zg-rule{width:150px;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#c9a24a,transparent);position:relative}
+.zg-rule::after{content:'';position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;background:#c9a24a;transform:rotate(45deg)}
+.zg-llu{font-family:'Great Vibes',cursive;font-weight:400;font-style:normal;font-size:1.55em;line-height:1.1;color:var(--zh-gold)}
+#regalos .zh-gift{margin-top:12px!important}
 /* marcos por sección: completos (proporción exacta) o cabecera+pie (secciones largas) */
 .zh-fr.fr-full{width:100%;aspect-ratio:var(--ar);background:#fbf6ec var(--fr) center top/100% auto no-repeat!important;display:flex;flex-direction:column;justify-content:center;padding:15% 12%!important;margin:0!important}
 .zh-fr.fr-strip{position:relative;background:#fbf6ec linear-gradient(rgba(201,162,74,.55),rgba(201,162,74,.55)) 5% 0/1px 100% no-repeat!important;padding-top:calc(100% * 672 / 1584 * .78)!important;padding-bottom:calc(100% * 672 / 1584 * .78)!important;padding-left:9%!important;padding-right:9%!important}
@@ -2809,7 +2821,7 @@ body,.wrap{background-color:#fffff0}
   var VEST_TOP=58;
   document.querySelectorAll('.zh-fr[data-fr]').forEach(function(sec){
     var base=sec.getAttribute('data-fr').replace(/\.jpg$/,'');
-    if(FULL[sec.id]){load(base+'.jpg',function(u){sec.style.setProperty('--fr','url('+u+')');sec.style.setProperty('--ar',FULL[sec.id]);sec.classList.add('fr-full');sec.style.setProperty('background','#f8f4e9 url('+u+') center top/100% auto no-repeat','important');life(sec,true);done();});return;}
+    if(FULL[sec.id]){load(base+'.jpg',function(u){sec.style.setProperty('--fr','url('+u+')');sec.style.setProperty('--ar',FULL[sec.id]);sec.classList.add('fr-full');sec.style.setProperty('background','#f8f4e9 url('+u+') center top/100% auto no-repeat','important');if(sec.id==='regalos')sec.style.setProperty('background','#f8f4e9 url('+u+') center top/100% 100% no-repeat','important');life(sec,true);done();});return;}
     var t=null,b=null,ti,bi;function both(){if(!t||!b)return;var a=document.createElement('div');a.className='fr-top';a.style.aspectRatio=ti.naturalWidth+'/'+ti.naturalHeight;
       var c=document.createElement('div');c.className='fr-bot';c.style.aspectRatio=bi.naturalWidth+'/'+bi.naturalHeight;
       sec.style.setProperty('--frt','url('+t+')');sec.style.setProperty('--frb','url('+b+')');sec.insertBefore(a,sec.firstChild);sec.appendChild(c);sec.classList.add('fr-strip');
