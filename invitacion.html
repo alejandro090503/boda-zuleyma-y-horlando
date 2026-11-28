@@ -870,6 +870,15 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
     </div>
   </section>
 
+  <!-- VERSÍCULO -->
+  <div class="zvs" id="versiculo">
+    <svg class="zvs-fl" viewBox="0 0 260 22" aria-hidden="true"><g fill="none" stroke="#a5802e" stroke-width="1.1" stroke-linecap="round"><path d="M4 11H102"/><path d="M158 11H256"/><path d="M102 11c8-9 16-9 20-2 3 5 8 5 10 0 2 5 7 5 10 0 4-7 12-7 16 2"/><path d="M118 11c4 7 10 7 12 1M142 11c-4 7-10 7-12 1"/></g><path d="M130 3l4 5-4 6-4-6z" fill="#a5802e"/></svg>
+    <p class="zvs-q" data-en="&ldquo;A cord of three strands is not quickly broken.&rdquo;">&ldquo;Y cordón de tres dobleces no se rompe pronto.&rdquo;</p>
+    <p class="zvs-ref"><span class="l"></span><span data-en="Ecclesiastes 4:12">Eclesiastés 4:12</span><span class="l"></span></p>
+    <p class="zvs-sub" data-en="God, you and I, in one covenant of love.">Dios, tú y yo, en un solo pacto de amor.</p>
+    <svg class="zvs-fl" viewBox="0 0 260 22" aria-hidden="true"><g fill="none" stroke="#a5802e" stroke-width="1.1" stroke-linecap="round"><path d="M4 11H102"/><path d="M158 11H256"/><path d="M102 11c8-9 16-9 20-2 3 5 8 5 10 0 2 5 7 5 10 0 4-7 12-7 16 2"/><path d="M118 11c4 7 10 7 12 1M142 11c-4 7-10 7-12 1"/></g><path d="M130 3l4 5-4 6-4-6z" fill="#a5802e"/></svg>
+  </div>
+
   <figure class="zh-foto zh-foto-suave" aria-hidden="true"><img src="fotos/zh-45.jpg" alt="" style="object-position:50% 72%"></figure>
 
   <!-- REGALOS -->
@@ -987,7 +996,7 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 
   <!-- RSVP -->
   <section class="on-ink sec rv zh-fr" data-fr="marcos/marco-confirmacion.jpg" id="rsvp" style="text-align:center;background:var(--soft)">
-    <h2 class="zh-capttl zh-rsvp-ttl" data-en="Please confirm your attendance">Confirma tu asistencia</h2>
+    <h2 class="zh-capttl zh-rsvp-ttl" data-en="Confirmation<br>of attendance">Confirmación<br>de asistencia</h2>
     <div class="orn" style="margin-top:16px"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line"></div></div>
 
     <div class="rsvp-card rv">
@@ -996,7 +1005,10 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
       <svg class="rsvp-corner rsvp-corner--bl" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M2 50 L2 2 L50 2" stroke="#a5802e" stroke-width=".9" opacity=".6"/><circle cx="2" cy="2" r="2.4" fill="#a5802e" opacity=".55"/></svg>
       <svg class="rsvp-corner rsvp-corner--br" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M2 50 L2 2 L50 2" stroke="#a5802e" stroke-width=".9" opacity=".6"/><circle cx="2" cy="2" r="2.4" fill="#a5802e" opacity=".55"/></svg>
 
-      <p class="rsvp-text" data-en="It will be an honor to have you with us<br>on this very special day.">Será un honor contar con tu presencia<br>en este día tan especial para nosotros.</p>
+      <p class="rsvp-text" data-en="It will be a privilege to share with you the joy and blessing of our marriage.">Será un privilegio compartir contigo la alegría y la bendición de nuestra unión matrimonial.</p>
+      <div class="rsvp-divider"><svg width="16" height="16" viewBox="0 0 24 24" fill="#a5802e" aria-hidden="true"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg></div>
+      <p class="rsvp-text" data-en="With the wish to welcome you as you deserve, we kindly ask you to confirm your attendance as soon as possible.">Con el deseo de recibirte como mereces, te agradeceremos confirmar tu asistencia a la brevedad posible.</p>
+      <div class="rsvp-limite"><span class="rl-a" data-en="We appreciate your confirmation before">Agradecemos tu confirmación antes del</span><span class="rl-f" data-en="March 1, 2027">1 de marzo de 2027</span></div>
       <p id="rsvp-name-display" style="display:none"></p>
 
       <div class="rsvp-divider">
@@ -1005,7 +1017,7 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 
       <div id="rsvp-bandeja">
         <div class="rsvp-pases-display" id="rsvp-pases-display">
-          <div class="rsvp-pases-label" data-en="Passes">Pases</div>
+          <div class="rsvp-pases-label" data-en="Reserved passes">Pases reservados</div>
           <div class="rsvp-pases-num" id="rsvp-pases-num">1</div>
         </div>
 
@@ -1045,6 +1057,13 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
         <p class="rsvp-gracias-title" id="rsvp-gracias-title"></p>
         <p class="rsvp-gracias-sub" id="rsvp-gracias-sub"></p>
         <button class="rsvp-editar-btn" id="rsvp-editar-btn" type="button" data-en="Change my answer">Modificar mi respuesta</button>
+      </div>
+
+      <div class="rsvp-cierre">
+        <div class="zh-hr" aria-hidden="true"><span class="l"></span><span class="d"></span><span class="l"></span></div>
+        <p class="rsvp-cierre-t" data-en="Every detail has been thought out with love, and your presence will make our celebration even more memorable.">Cada detalle ha sido pensado con amor, y tu presencia hará aún más memorable nuestra celebración.</p>
+        <p class="rsvp-cierre-f" data-en="With love,">Con cariño,</p>
+        <p class="rsvp-cierre-n">Zuleyma &amp; Horlando</p>
       </div>
 
     </div>
@@ -1093,7 +1112,7 @@ gsap.registerPlugin(ScrollTrigger);
   function T(es,en){ return (window.LANG==='en') ? en : es; }
   var PANEL_API = 'https://panel-invitados.vercel.app/api/confirmar';
   var RSVP_URL  = 'https://boda-zuleyma-y-horlando.vercel.app';
-  var DEADLINE  = new Date(2027,2,20,23,59,59,999); // PENDIENTE: fecha límite real (provisional 20 mar 2027)
+  var DEADLINE  = new Date(2027,2,1,23,59,59,999); // fecha límite de la clienta: 1 de marzo de 2027
   var frozen    = Date.now() > DEADLINE.getTime();
   var ROJO      = '#a5462e';
 
@@ -2760,6 +2779,23 @@ body,.wrap{background-color:#fffff0}
 .zg-rule::after{content:'';position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;background:#c9a24a;transform:rotate(45deg)}
 .zg-llu{font-family:'Great Vibes',cursive;font-weight:400;font-style:normal;font-size:1.55em;line-height:1.1;color:var(--zh-gold)}
 #regalos .zh-gift{margin-top:12px!important}
+
+/* versículo */
+.zvs{padding:30px 22px 26px;text-align:center;background:#fffff0}
+.zvs-fl{display:block;width:min(260px,72%);height:auto;margin:0 auto}
+.zvs-q{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(26px,7.8vw,32px);line-height:1.18;color:#8a6d2c;margin:16px auto 0;max-width:340px}
+.zvs-ref{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#6b5420;padding-left:.3em}
+.zvs-ref .l{flex:0 0 34px;height:1px;background:#a5802e;opacity:.7}
+.zvs-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(19px,5.6vw,22px);line-height:1.4;color:#6b5420;margin:14px auto 16px;max-width:320px}
+/* confirmación: título, fecha límite y despedida */
+.zh-rsvp-ttl{font-size:clamp(24px,7.2vw,30px)!important;letter-spacing:.08em!important;white-space:normal!important;line-height:1.15;text-transform:uppercase}
+.rsvp-limite{max-width:330px;margin:4px auto 20px;padding:12px 18px 10px;border:1px solid rgba(165,128,46,.55);border-radius:22px 22px 22px 22px;background:linear-gradient(180deg,rgba(255,252,244,.85),rgba(247,238,219,.6));box-shadow:inset 0 0 0 3px rgba(255,250,240,.8)}
+.rsvp-limite .rl-a{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#4a3618;line-height:1.5}
+.rsvp-limite .rl-f{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(26px,7.6vw,31px);color:#6b5420;line-height:1.2;margin-top:2px}
+.rsvp-cierre{margin-top:6px}
+.rsvp-cierre-t{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16.5px;line-height:1.55;color:var(--text);max-width:330px;margin:12px auto 0}
+.rsvp-cierre-f{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--text);margin-top:12px}
+.rsvp-cierre-n{font-family:'Great Vibes',cursive;font-size:34px;color:var(--zh-gold);line-height:1.2}
 /* marcos por sección: completos (proporción exacta) o cabecera+pie (secciones largas) */
 .zh-fr.fr-full{width:100%;aspect-ratio:var(--ar);background:#fbf6ec var(--fr) center top/100% auto no-repeat!important;display:flex;flex-direction:column;justify-content:center;padding:15% 12%!important;margin:0!important}
 .zh-fr.fr-strip{position:relative;background:#fbf6ec linear-gradient(rgba(201,162,74,.55),rgba(201,162,74,.55)) 5% 0/1px 100% no-repeat!important;padding-top:calc(100% * 672 / 1584 * .78)!important;padding-bottom:calc(100% * 672 / 1584 * .78)!important;padding-left:9%!important;padding-right:9%!important}
