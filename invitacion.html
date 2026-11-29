@@ -1194,9 +1194,9 @@ gsap.registerPlugin(ScrollTrigger);
     }
   }
 
-  var PLATILLOS = [{k:'pollo', es:'Pollo Mediterráneo', en:'Mediterranean Chicken'},{k:'steak', es:'Steak', en:'Steak'}];
+  var PLATILLOS = [{k:'pollo', es:'Pollo Mediterráneo', en:'Mediterranean Chicken'},{k:'steak', es:'Res', en:'Steak'}];
   var savedDish = [];
-  function dishTxt(k){ return k === 'pollo' ? 'Pollo Mediterráneo' : 'Steak'; }
+  function dishTxt(k){ return k === 'pollo' ? 'Pollo Mediterráneo' : 'Res'; }
   function renderFields(n){
     Array.prototype.forEach.call(fieldsEl.querySelectorAll('.rsvp-input'), function(inp,i){ savedNames[i] = inp.value; });
     fieldsEl.innerHTML = '';
