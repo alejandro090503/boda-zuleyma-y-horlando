@@ -965,7 +965,24 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 
   <!-- MENÚ -->
   <section id="menu" class="zm">
-    <img class="zm-img" src="fotos/menu-es.jpg" alt="Nuestro menú: Pollo Mediterráneo (favorito de Zuleyma) o Steak (favorito de Horlando). Por favor, selecciona tu platillo favorito al confirmar tu asistencia." loading="lazy" width="1086" height="1448">
+    <div class="zmf" id="zmf">
+      <img class="zmf-bg" src="fotos/menu-base.jpg" alt="" width="896" height="1195">
+      <h2 class="zmf-t" data-en="Our Menu">Nuestro Menú</h2>
+      <p class="zmf-p" data-en="With much love, we have chosen two of our favorite dishes to share with you on this very special day.">Con mucho cariño hemos elegido dos de nuestros platillos favoritos para compartir con ustedes en este día tan especial.</p>
+      <button type="button" class="zmf-c zmf-l" data-k="pollo" aria-pressed="false">
+        <span class="zmf-w" data-en="The bride's<br>favorite">El favorito<br>de la novia</span>
+        <span class="zmf-n">Zuleyma</span>
+        <span class="zmf-d" data-en="Mediterranean<br>Chicken">Pollo<br>Mediterráneo</span>
+        <span class="zmf-ok" data-en="✓ Chosen">✓ Elegido</span>
+      </button>
+      <button type="button" class="zmf-c zmf-r" data-k="steak" aria-pressed="false">
+        <span class="zmf-w" data-en="The groom's<br>favorite">El favorito<br>del novio</span>
+        <span class="zmf-n">Horlando</span>
+        <span class="zmf-d" data-en="Steak">Res</span>
+        <span class="zmf-ok" data-en="✓ Chosen">✓ Elegido</span>
+      </button>
+      <p class="zmf-o" data-en="Tap your favorite dish and confirm it<br>when you RSVP below.">Toca tu platillo favorito y confírmalo<br>al confirmar tu asistencia.</p>
+    </div>
     <div class="zm-card">
       <p class="zm-pre" data-en="The wedding of">La boda de</p>
       <p class="zm-nm">Zuleyma &amp; Horlando</p>
@@ -1111,7 +1128,7 @@ gsap.registerPlugin(ScrollTrigger);
 /* ── RSVP · panel-invitados ─ versión de X pases ── */
 (function(){
   function T(es,en){ return (window.LANG==='en') ? en : es; }
-  var PANEL_API = 'https://panel-invitados.vercel.app/api/confirmar';
+  var PANEL_API = 'https://panel-invitados-qr.vercel.app/api/confirmar'; // panel Celestial
   var RSVP_URL  = 'https://boda-zuleyma-y-horlando.vercel.app';
   var DEADLINE  = new Date(2027,2,1,23,59,59,999); // fecha límite de la clienta: 1 de marzo de 2027
   var frozen    = Date.now() > DEADLINE.getTime();
@@ -1197,6 +1214,11 @@ gsap.registerPlugin(ScrollTrigger);
   var PLATILLOS = [{k:'pollo', es:'Pollo Mediterráneo', en:'Mediterranean Chicken'},{k:'steak', es:'Res', en:'Steak'}];
   var savedDish = [];
   function dishTxt(k){ return k === 'pollo' ? 'Pollo Mediterráneo' : 'Res'; }
+  /* Desde la sección del menú: propone ese platillo a quien aún no elige */
+  window.zhSetDish = function(k){
+    for (var i = 0; i < 20; i++) { if (!savedDish[i]) savedDish[i] = k; }
+    if (fieldsEl && fieldsEl.children.length) renderFields(fieldsEl.querySelectorAll('.rsvp-input').length);
+  };
   function renderFields(n){
     Array.prototype.forEach.call(fieldsEl.querySelectorAll('.rsvp-input'), function(inp,i){ savedNames[i] = inp.value; });
     fieldsEl.innerHTML = '';
@@ -1417,8 +1439,9 @@ gsap.registerPlugin(ScrollTrigger);
         return;
       }
     }
-    function conPlato(){ var out = [], ins = fieldsEl.querySelectorAll('.rsvp-input');
-      for (var q = 0; q < ins.length; q++) { var nm = ins[q].value.trim(); if (nm) out.push(nm + ' · ' + dishTxt(savedDish[q])); } return out; }
+    /* Platillo por persona: va aparte de los nombres; el panel Celestial lo muestra junto a cada confirmado */
+    function platillosMap(){ var out = {}, ins = fieldsEl.querySelectorAll('.rsvp-input');
+      for (var q = 0; q < ins.length; q++) { var nm = ins[q].value.trim(); if (nm && savedDish[q]) out[nm] = dishTxt(savedDish[q]); } return out; }
     var estadoFinal = rsvpChoice === 'yes' ? 'confirmado' : 'declino';
     confirmBtn.disabled = true;
     btnText.textContent = T('Enviando...','Sending...');
@@ -1433,7 +1456,8 @@ gsap.registerPlugin(ScrollTrigger);
         url_boda: RSVP_URL,
         estado: estadoFinal,
         pases_confirmados: estadoFinal === 'confirmado' ? nombres.length : 0,
-        nombres_confirmados: estadoFinal === 'confirmado' ? conPlato() : []
+        nombres_confirmados: estadoFinal === 'confirmado' ? nombres : [],
+        platillos: estadoFinal === 'confirmado' ? platillosMap() : undefined
       })
     })
     .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, status:r.status, d:d}; }).catch(function(){ return {ok:r.ok, status:r.status, d:null}; }); })
@@ -2799,6 +2823,22 @@ body,.wrap{background-color:#fffff0}
 .rsvp-cierre-n{font-family:'Great Vibes',cursive;font-size:34px;color:var(--zh-gold);line-height:1.2}
 #regalos.fr-full .heading-sm{font-size:31px!important;margin-right:12%}
 .zg-llu2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(34px,10vw,42px);line-height:1.1;color:var(--zh-gold);margin:12px 0 0}
+
+/* menú funcional sobre la tarjeta de la clienta (sin textos) */
+.zmf{position:relative;max-width:440px;margin:0 auto;container-type:inline-size;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.zmf-bg{display:block;width:100%;height:auto}
+.zmf>*:not(.zmf-bg){position:absolute;text-align:center}
+.zmf-t{left:10%;right:10%;top:24.6%;margin:0;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:8.6cqw;letter-spacing:.08em;text-transform:uppercase;color:#8a6d2c;line-height:1;padding-left:.08em}
+.zmf-p{left:15%;right:15%;top:33.6%;margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:3.9cqw;line-height:1.3;color:#3a2a14}
+.zmf-c{top:45.6%;height:28.8%;width:37.6%;padding:4.2% 2% 0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;border-radius:42% 42% 4px 4px / 22% 22% 4px 4px;transition:box-shadow .4s,background .4s;-webkit-tap-highlight-color:transparent}
+.zmf-l{left:10.7%}.zmf-r{left:51.7%}
+.zmf-w{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:3.1cqw;letter-spacing:.14em;text-transform:uppercase;color:#8a6d2c;line-height:1.25}
+.zmf-n{font-family:'Great Vibes',cursive;font-size:7.6cqw;color:#5c4520;line-height:1;margin-top:1.6cqw}
+.zmf-d{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:5cqw;color:#2e2010;line-height:1.05;margin-top:3.2cqw}
+.zmf-ok{position:absolute;left:50%;top:-2.6cqw;transform:translateX(-50%) scale(.8);opacity:0;white-space:nowrap;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:3cqw;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#d9b866,#a5802e);padding:.6cqw 2.4cqw;border-radius:999px;transition:.35s}
+.zmf-c.on{background:rgba(255,236,190,.28);box-shadow:0 0 0 1.5px #c9a24a,0 0 22px rgba(255,210,130,.55)}
+.zmf-c.on .zmf-ok{opacity:1;transform:translateX(-50%) scale(1)}
+.zmf-o{left:17%;right:17%;top:82.6%;margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:3.6cqw;line-height:1.3;color:#3a2a14}
 /* marcos por sección: completos (proporción exacta) o cabecera+pie (secciones largas) */
 .zh-fr.fr-full{width:100%;aspect-ratio:var(--ar);background:#fbf6ec var(--fr) center top/100% auto no-repeat!important;display:flex;flex-direction:column;justify-content:center;padding:15% 12%!important;margin:0!important}
 .zh-fr.fr-strip{position:relative;background:#fbf6ec linear-gradient(rgba(201,162,74,.55),rgba(201,162,74,.55)) 5% 0/1px 100% no-repeat!important;padding-top:calc(100% * 672 / 1584 * .78)!important;padding-bottom:calc(100% * 672 / 1584 * .78)!important;padding-left:9%!important;padding-right:9%!important}
@@ -2955,6 +2995,13 @@ body,.wrap{background-color:#fffff0}
   v.addEventListener('ended',function(){back();sec.classList.remove('on');v.controls=false;try{v.currentTime=0;}catch(e){}});
   v.addEventListener('pause',function(){if(!v.ended)back();});
   v.addEventListener('play',function(){if(bg&&!bg.paused){habia=true;bg.pause();}});
+})();
+</script>
+<script>
+/* Menú funcional: tocar un platillo lo marca y lo propone en la confirmación de asistencia */
+(function(){var m=document.getElementById('zmf');if(!m)return;var cs=[].slice.call(m.querySelectorAll('.zmf-c'));
+  cs.forEach(function(c){c.addEventListener('click',function(){cs.forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+    if(window.zhSetDish)window.zhSetDish(c.dataset.k);});});
 })();
 </script>
 </body>
