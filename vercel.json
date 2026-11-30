@@ -5,6 +5,6 @@
   ],
   "redirects": [
     { "source": "/video", "destination": "/", "permanent": false },
-    { "source": "/album", "destination": "https://panel-invitados.vercel.app/subir/boda-zuleyma-y-horlando", "permanent": false }
+    { "source": "/album", "destination": "https://panel-invitados-qr.vercel.app/subir/boda-zuleyma-y-horlando", "permanent": false }
   ]
 }
