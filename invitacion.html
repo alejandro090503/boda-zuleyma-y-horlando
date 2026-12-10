@@ -774,8 +774,10 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
     </div>
 
     <div class="card rv loc-card" style="max-width:380px;margin:14px auto 0">
-      <span class="loc-venue-lbl" data-en="Reception &amp; Celebration">Recepción y Celebración</span>
+      <div class="loc-anillos" aria-hidden="true"><span class="l"></span><svg viewBox="0 0 40 24" width="42" height="26" fill="none" stroke="#a5802e" stroke-width="1.6"><circle cx="15" cy="12" r="8.5"/><circle cx="25" cy="12" r="8.5"/></svg><span class="l"></span></div>
+      <h3 class="loc-hd" data-en="Reception &amp; Celebration">Recepción y Celebración</h3>
       <p class="loc-frase" data-en="Join us to celebrate the joy of our union.">Acompáñenos a celebrar la alegría de nuestra unión.</p>
+      <div class="loc-rule" aria-hidden="true"><span class="l"></span><i></i><span class="l"></span></div>
       <div class="loc-row" style="border-bottom:none;padding:6px 0">
         <svg class="loc-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <div class="loc-txt"><strong data-en="Saturday, April 3, 2027<br>6:30 p.m.">Sábado, 3 de Abril de 2027<br>6:30 p.&nbsp;m.</strong></div>
@@ -3076,6 +3078,13 @@ body,.wrap{background-color:#fffff0}
 .zmf-c.on .zmf-ok{opacity:1;transform:translateX(-50%) scale(1)}
 .zmf-o{left:17%;right:17%;top:82.6%;margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:3.6cqw;line-height:1.3;color:#3a2a14}
 .loc-frase{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:17px;line-height:1.45;color:var(--zh-ink);max-width:290px;margin:6px auto 4px}
+.loc-anillos{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 6px}
+.loc-anillos .l{flex:0 0 52px;height:1px;background:#c9a24a}
+.loc-hd{font-family:'Cormorant Garamond',serif;font-style:normal;font-weight:700;font-size:clamp(14px,4.5vw,19px);letter-spacing:.03em;text-transform:uppercase;color:#8a6d2c;line-height:1.15;margin:0;padding-left:.04em;white-space:nowrap}
+.loc-frase{font-size:18px!important;max-width:300px!important;margin:8px auto 6px!important}
+.loc-rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 8px}
+.loc-rule .l{flex:0 0 58px;height:1px;background:#c9a24a}
+.loc-rule i{width:7px;height:7px;background:#c9a24a;transform:rotate(45deg)}
 /* marcos por sección: completos (proporción exacta) o cabecera+pie (secciones largas) */
 .zh-fr.fr-full{width:100%;aspect-ratio:var(--ar);background:#fbf6ec var(--fr) center top/100% auto no-repeat!important;display:flex;flex-direction:column;justify-content:center;padding:15% 12%!important;margin:0!important}
 .zh-fr.fr-strip{position:relative;background:#fbf6ec linear-gradient(rgba(201,162,74,.55),rgba(201,162,74,.55)) 5% 0/1px 100% no-repeat!important;padding-top:calc(100% * 672 / 1584 * .78)!important;padding-bottom:calc(100% * 672 / 1584 * .78)!important;padding-left:9%!important;padding-right:9%!important}
