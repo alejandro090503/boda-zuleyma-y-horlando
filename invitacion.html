@@ -729,7 +729,7 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
       </div>
       <div class="zh-ev">
         <span class="zh-ico" style="--ic:url(ic/ic-bocadillos.svg)" aria-hidden="true"></span>
-        <div class="zh-ev-tx"><p class="zh-ev-h">6:30 p. m.</p><p class="zh-ev-n" data-en="Welcome Reception">Cóctel de Bienvenida</p><p class="zh-ev-v">The Luminaire Venue</p><p class="zh-ev-d" data-en="It will be a true pleasure to welcome you in a warm and inviting setting, where you can enjoy an exquisite selection of appetizers, refreshing drinks and live music, opening a night full of joy and special moments, prepared with special care and affection.">Será un verdadero placer recibirles en un ambiente cálido y acogedor, donde podrán disfrutar de una exquisita selección de aperitivos, bebidas refrescantes y música en vivo, dando inicio a una noche llena de alegría y momentos especiales, preparada con especial dedicación y cariño.</p></div>
+        <div class="zh-ev-tx"><p class="zh-ev-h">6:30 p. m.</p><p class="zh-ev-n" data-en="Welcome Reception">Cóctel de Bienvenida</p><p class="zh-ev-v">The Luminaire Venue</p><p class="zh-ev-d" data-en="We will welcome you with special joy in an atmosphere full of harmony, where every detail has been thought out with care and affection so that you may enjoy, share and live special moments. It will be the prelude to a memorable night, in which we will celebrate love and the joy of sharing this meaningful day with you.">Les recibiremos con especial alegría en un ambiente lleno de armonía, donde cada detalle ha sido pensado con ilusión y cariño para que disfruten, compartan y vivan momentos especiales. Será el preámbulo de una noche memorable, en la que celebraremos el amor y la dicha de compartir este día tan significativo junto a ustedes.</p></div>
       </div>
       <div class="zh-ev">
         <span class="zh-ico" style="--ic:url(ic/ic-pareja.svg)" aria-hidden="true"></span>
@@ -1019,26 +1019,35 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
   <!-- MENÚ -->
   <section id="menu" class="zm">
     <div class="zmf" id="zmf">
-      <img class="zmf-bg" src="fotos/menu-base.jpg" alt="" width="896" height="1195">
+      <img class="zmf-logo" src="fotos/zh-logo.png" alt="Z&H" width="350" height="360">
       <h2 class="zmf-t" data-en="Our Menu">Nuestro Menú</h2>
-      <p class="zmf-p" data-en="With much love, we have chosen two of our favorite dishes to share with you on this very special day.">Con mucho cariño hemos elegido dos de nuestros platillos favoritos para compartir con ustedes en este día tan especial.</p>
-      <button type="button" class="zmf-c zmf-l" data-k="pollo" aria-pressed="false">
-        <span class="zmf-w" data-en="The bride's<br>favorite">El favorito<br>de la novia</span>
-        <span class="zmf-n">Zuleyma</span>
-        <span class="zmf-d" data-en="Creamy Grilled<br>Chicken Breast">Pechuga de Pollo<br>en Salsa Cremosa</span>
-        <span class="zmf-x" data-en="Grilled chicken breast with a creamy sauce, served with green spaghetti.">Pechuga de pollo a la parrilla en salsa cremosa, acompañada de espagueti verde.</span>
+      <i class="zmf-or"></i>
+      <p class="zmf-k" data-en="Starter">Entrada</p>
+      <p class="zmf-h" data-en="Organic green salad">Ensalada orgánica</p>
+      <p class="zmf-s" data-en="With Italian dressing and dinner rolls.">Con aderezo italiano y panecillos.</p>
+      <i class="zmf-or zmf-or2"></i>
+      <p class="zmf-k" data-en="Main course">Plato principal</p>
+      <p class="zmf-s zmf-ae" data-en="Your choice">A elección</p>
+      <button type="button" class="zmf-c" data-k="pollo" aria-pressed="false">
+        <span class="zmf-w" data-en="The bride's choice">La elección de <em data-en="the bride">la novia</em></span>
+        <span class="zmf-d" data-en="Creamy grilled chicken breast">Pechuga de pollo en salsa cremosa</span>
+        <span class="zmf-x" data-en="Grilled, bathed in a soft creamy sauce, with green spaghetti.">A la parrilla, bañada en una suave salsa cremosa, con espagueti verde.</span>
         <span class="zmf-ok" data-en="✓ Chosen">✓ Elegido</span>
       </button>
-      <button type="button" class="zmf-c zmf-r" data-k="steak" aria-pressed="false">
-        <span class="zmf-w" data-en="The groom's<br>favorite">El favorito<br>del novio</span>
-        <span class="zmf-n">Horlando</span>
-        <span class="zmf-d" data-en="Skirt Steak<br>with Chimichurri">Arrachera<br>con Chimichurri</span>
-        <span class="zmf-x" data-en="Grilled skirt steak with chimichurri sauce, served with roasted potatoes.">Corte de res a la parrilla con salsa chimichurri, acompañada de papas al horno.</span>
+      <i class="zmf-or zmf-or2"></i>
+      <button type="button" class="zmf-c" data-k="steak" aria-pressed="false">
+        <span class="zmf-w" data-en="The groom's choice">La elección del <em data-en="groom">novio</em></span>
+        <span class="zmf-d" data-en="Skirt steak with chimichurri">Arrachera con chimichurri</span>
+        <span class="zmf-x" data-en="Grilled beef cut, enhanced with chimichurri, served with roasted potatoes.">Corte de res a la parrilla, realzado con chimichurri, acompañado de papas al horno.</span>
         <span class="zmf-ok" data-en="✓ Chosen">✓ Elegido</span>
       </button>
-      <p class="zmf-i"><b data-en="Both entrées include:">Ambos platillos incluyen:</b><span data-en="Organic green salad with Italian dressing and dinner rolls.">Ensalada orgánica con aderezo italiano y panecillos.</span></p>
+      <i class="zmf-or zmf-or2"></i>
+      <p class="zmf-k" data-en="Children's menu">Menú infantil</p>
+      <p class="zmf-h" data-en="Chicken Alfredo pasta">Pasta Alfredo con pollo</p>
+      <p class="zmf-s" data-en="Pasta and chicken in a delicate Alfredo sauce.">Pasta y pollo en una delicada salsa Alfredo.</p>
+      <i class="zmf-or zmf-or2"></i>
+      <p class="zmf-f" data-en="We invite you to select your dish when you confirm your attendance.">Te invitamos a seleccionar tu platillo al confirmar tu asistencia.</p>
     </div>
-    <p class="zmf-o2"><span class="zmf-cu">✦</span><span data-en="Please select your preferred entrée<br>when confirming your attendance.">Selecciona el platillo de tu preferencia<br>al confirmar tu asistencia.</span></p>
     <div class="zm-card">
       <p class="zm-pre" data-en="The wedding of">La boda de</p>
       <p class="zm-nm">Zuleyma &amp; Horlando</p>
@@ -1351,9 +1360,9 @@ gsap.registerPlugin(ScrollTrigger);
     }
   }
 
-  var PLATILLOS = [{k:'pollo', es:'Pechuga de Pollo en Salsa Cremosa', en:'Creamy Grilled Chicken Breast'},{k:'steak', es:'Arrachera con Chimichurri', en:'Skirt Steak with Chimichurri'}];
+  var PLATILLOS = [{k:'pollo', es:'Pechuga de pollo en salsa cremosa', en:'Creamy grilled chicken breast'},{k:'steak', es:'Arrachera con chimichurri', en:'Skirt steak with chimichurri'}];
   var savedDish = [];
-  function dishTxt(k){ return k === 'pollo' ? 'Pechuga de Pollo en Salsa Cremosa' : 'Arrachera con Chimichurri'; }
+  function dishTxt(k){ return k === 'pollo' ? 'Pechuga de pollo en salsa cremosa' : 'Arrachera con chimichurri'; }
   /* Desde la sección del menú: propone ese platillo a quien aún no elige */
   window.zhSetDish = function(k){
     zhPropuesto = k;
@@ -3075,20 +3084,6 @@ body,.wrap{background-color:#fffff0}
 .zg-llu2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(34px,10vw,42px);line-height:1.1;color:var(--zh-gold);margin:12px 0 0}
 
 /* menú funcional sobre la tarjeta de la clienta (sin textos) */
-.zmf{position:relative;max-width:440px;margin:0 auto;container-type:inline-size;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
-.zmf-bg{display:block;width:100%;height:auto}
-.zmf>*:not(.zmf-bg){position:absolute;text-align:center}
-.zmf-t{left:10%;right:10%;top:24.6%;margin:0;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:8.6cqw;letter-spacing:.08em;text-transform:uppercase;color:#8a6d2c;line-height:1;padding-left:.08em}
-.zmf-p{left:15%;right:15%;top:33.6%;margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:3.9cqw;line-height:1.3;color:#3a2a14}
-.zmf-c{top:45.6%;height:28.8%;width:37.6%;padding:4.2% 2% 0;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;border-radius:42% 42% 4px 4px / 22% 22% 4px 4px;transition:box-shadow .4s,background .4s;-webkit-tap-highlight-color:transparent}
-.zmf-l{left:10.7%}.zmf-r{left:51.7%}
-.zmf-w{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:3.1cqw;letter-spacing:.14em;text-transform:uppercase;color:#8a6d2c;line-height:1.25}
-.zmf-n{font-family:'Great Vibes',cursive;font-size:7.6cqw;color:#5c4520;line-height:1;margin-top:1.6cqw}
-.zmf-d{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:5cqw;color:#2e2010;line-height:1.05;margin-top:3.2cqw}
-.zmf-ok{position:absolute;left:50%;top:-2.6cqw;transform:translateX(-50%) scale(.8);opacity:0;white-space:nowrap;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:3cqw;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#d9b866,#a5802e);padding:.6cqw 2.4cqw;border-radius:999px;transition:.35s}
-.zmf-c.on{background:rgba(255,236,190,.28);box-shadow:0 0 0 1.5px #c9a24a,0 0 22px rgba(255,210,130,.55)}
-.zmf-c.on .zmf-ok{opacity:1;transform:translateX(-50%) scale(1)}
-.zmf-o{left:17%;right:17%;top:82.6%;margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:3.6cqw;line-height:1.3;color:#3a2a14}
 .loc-frase{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:17px;line-height:1.45;color:var(--zh-ink);max-width:290px;margin:6px auto 4px}
 .loc-anillos{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 6px}
 .loc-anillos .l{flex:0 0 52px;height:1px;background:#c9a24a}
@@ -3109,16 +3104,25 @@ body,.wrap{background-color:#fffff0}
 
 .rsvp-nota{max-width:330px;margin:0 auto 14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:15px;line-height:1.45;color:#3a2a14;text-align:center}
 .rsvp-toggle-btn{line-height:1.15}
-.zmf-c{padding-top:2.4%}
-.zmf-w{font-size:2.5cqw;letter-spacing:.1em}
-.zmf-n{font-size:6.2cqw;margin-top:.8cqw}
-.zmf-d{font-size:3.9cqw;margin-top:1.4cqw}
-.zmf-x{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:2.7cqw;line-height:1.18;color:#3a2a14;margin-top:1.2cqw;padding:0 1%}
-.zmf-i{left:14%;right:14%;top:84.4%;margin:0;font-family:'Cormorant Garamond',serif;line-height:1.2;color:#3a2a14}
-.zmf-i b{display:block;font-style:italic;font-weight:700;font-size:4.6cqw;color:#8a6d2c}
-.zmf-i span{display:block;font-style:italic;font-weight:600;font-size:3cqw;margin-top:.6cqw}
-.zmf-o2{max-width:400px;margin:-3% auto 0;padding:14px 22px;border-radius:40px;border:2px solid #e6c77a;background:linear-gradient(180deg,#c9a24a,#9c7a26);box-shadow:0 6px 18px rgba(120,90,20,.28),inset 0 1px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;gap:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:17px;line-height:1.3;color:#fff8e6;text-align:center}
-.zmf-cu{font-style:normal;font-size:22px}
+
+.zmf{position:relative;max-width:430px;margin:0 auto;padding:7% 8% 8%;container-type:inline-size;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#fffaf0 0%,#f8efdd 100%);box-shadow:0 0 0 1px rgba(184,146,62,.35) inset,0 0 0 7px rgba(255,250,238,.9) inset,0 0 0 8px rgba(184,146,62,.22) inset,0 18px 40px rgba(120,90,30,.12);-webkit-mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent),linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent),linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+.zmf-logo{display:block;width:21cqw;height:auto;margin:0 auto 1cqw}
+.zmf-t{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic;font-size:9.4cqw;letter-spacing:.2em;text-transform:uppercase;color:#4a3820;line-height:1.1;padding-left:.2em}
+.zmf-or{display:block;height:1px;margin:4.5cqw 6% 4.5cqw;background:linear-gradient(90deg,transparent,#c9a24a 25%,#c9a24a 75%,transparent);position:relative;opacity:.8}
+.zmf-or:after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;background:#f8efdd;border:1px solid #c9a24a;transform:translate(-50%,-50%) rotate(45deg)}
+.zmf-k{margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:3.5cqw;letter-spacing:.34em;text-transform:uppercase;color:#b08a3e;padding-left:.34em}
+.zmf-h{margin:1.6cqw 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:6.4cqw;color:#3a2a1a;line-height:1.15}
+.zmf-s{margin:1.4cqw 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:3.7cqw;letter-spacing:.04em;color:#4a3a28;line-height:1.35}
+.zmf-ae{font-size:4.6cqw;letter-spacing:.14em;margin-top:1cqw}
+.zmf-c{position:relative;display:block;width:100%;margin:0;padding:3cqw 3cqw 3.4cqw;border:0;background:none;cursor:pointer;border-radius:14px;transition:box-shadow .4s,background .4s;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit}
+.zmf-w{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:3.5cqw;letter-spacing:.2em;text-transform:uppercase;color:#b08a3e}
+.zmf-w em{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;text-transform:none;font-size:6.6cqw;letter-spacing:.02em;color:#a9843a;vertical-align:-.6cqw}
+.zmf-d{display:block;margin-top:2cqw;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:6.2cqw;color:#3a2a1a;line-height:1.15}
+.zmf-x{display:block;margin-top:1.4cqw;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:3.7cqw;letter-spacing:.03em;color:#4a3a28;line-height:1.35}
+.zmf-ok{position:absolute;right:3cqw;top:2.4cqw;opacity:0;transform:scale(.85);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:3cqw;letter-spacing:.08em;text-transform:uppercase;color:#8a6d2c;transition:opacity .35s,transform .35s}
+.zmf-c.on{background:rgba(255,236,190,.35);box-shadow:0 0 0 1.5px #c9a24a,0 0 20px rgba(255,210,130,.5)}
+.zmf-c.on .zmf-ok{opacity:1;transform:scale(1)}
+.zmf-f{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:3.9cqw;letter-spacing:.04em;color:#3a2a1a;line-height:1.4}
 </style>
 <script>
 /* Pase: nombre de la invitación y lugares reservados (vienen del panel) */
