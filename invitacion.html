@@ -1032,14 +1032,14 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
         <span class="zmf-w" data-en="The bride's choice">La elección de <em data-en="the bride">la novia</em></span>
         <span class="zmf-d" data-en="Creamy grilled chicken breast">Pechuga de pollo en salsa cremosa</span>
         <span class="zmf-x" data-en="Grilled, bathed in a soft creamy sauce, with green spaghetti.">A la parrilla, bañada en una suave salsa cremosa, con espagueti verde.</span>
-        <span class="zmf-ok" data-en="✓ Chosen">✓ Elegido</span>
+        <span class="zmf-b" data-en="Choose this dish">Elegir este platillo</span><span class="zmf-ok" data-en="✓ Chosen">✓ Elegido</span>
       </button>
       <i class="zmf-or zmf-or2"></i>
       <button type="button" class="zmf-c" data-k="steak" aria-pressed="false">
         <span class="zmf-w" data-en="The groom's choice">La elección del <em data-en="groom">novio</em></span>
         <span class="zmf-d" data-en="Skirt steak with chimichurri">Arrachera con chimichurri</span>
         <span class="zmf-x" data-en="Grilled beef cut, enhanced with chimichurri, served with roasted potatoes.">Corte de res a la parrilla, realzado con chimichurri, acompañado de papas al horno.</span>
-        <span class="zmf-ok" data-en="✓ Chosen">✓ Elegido</span>
+        <span class="zmf-b" data-en="Choose this dish">Elegir este platillo</span><span class="zmf-ok" data-en="✓ Chosen">✓ Elegido</span>
       </button>
       <i class="zmf-or zmf-or2"></i>
       <p class="zmf-k" data-en="Children's menu">Menú infantil</p>
@@ -1091,7 +1091,7 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
       <p class="rsvp-text" data-en="It will be a privilege to share with you the joy and blessing of our marriage.">Será un privilegio compartir contigo la alegría y la bendición de nuestra unión matrimonial.</p>
       <div class="rsvp-divider"><svg width="16" height="16" viewBox="0 0 24 24" fill="#a5802e" aria-hidden="true"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg></div>
       <p class="rsvp-text" data-en="We have reserved a special place for you.<br>With the wish to welcome you as you deserve, we invite you to confirm your attendance as soon as possible.">Hemos reservado un lugar especial para ti.<br>Con el deseo de recibirte como mereces, te invitamos a confirmar tu asistencia a la brevedad posible.</p>
-      <div class="rsvp-limite"><span class="rl-a" data-en="Confirm your attendance<br>and secure your place before">Confirma tu asistencia<br>y asegura tu lugar antes del</span><span class="rl-f" data-en="March 1, 2027">1 de marzo de 2027</span></div>
+      <div class="rsvp-limite"><span class="rl-a" data-en="Confirm your attendance<br>and secure your place before">Confirma tu asistencia<br>y asegura tu lugar antes del</span><span class="rl-f" data-en="February 1, 2027">1 de febrero de 2027</span></div>
       <p class="rsvp-nota" data-en="For organizational reasons, after this date we cannot guarantee places that have not been confirmed. We sincerely appreciate your understanding.">Por motivos de organización, después de esta fecha no podremos garantizar los lugares que no hayan sido confirmados. Agradecemos de corazón tu comprensión.</p>
       <p id="rsvp-name-display" style="display:none"></p>
 
@@ -1272,8 +1272,8 @@ gsap.registerPlugin(ScrollTrigger);
   function T(es,en){ return (window.LANG==='en') ? en : es; }
   var PANEL_API = 'https://panel-invitados-qr.vercel.app/api/confirmar'; // panel Celestial
   var RSVP_URL  = 'https://boda-zuleyma-y-horlando.vercel.app';
-  /* Respaldo (1 de marzo de 2027, hora de Texas): la fecha real la manda el panel y la sigue si la amplían */
-  var DEADLINE  = new Date('2027-03-01T23:59:59-06:00');
+  /* Respaldo (1 de febrero de 2027, hora de Texas): la fecha real la manda el panel y la sigue si la amplían */
+  var DEADLINE  = new Date('2027-02-01T23:59:59-06:00');
   var frozen    = Date.now() > DEADLINE.getTime();
   var ROJO      = '#a5462e';
 
@@ -3119,9 +3119,11 @@ body,.wrap{background-color:#fffff0}
 .zmf-w em{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;text-transform:none;font-size:6.6cqw;letter-spacing:.02em;color:#a9843a;vertical-align:-.6cqw}
 .zmf-d{display:block;margin-top:2cqw;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:6.2cqw;color:#3a2a1a;line-height:1.15}
 .zmf-x{display:block;margin-top:1.4cqw;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:3.7cqw;letter-spacing:.03em;color:#4a3a28;line-height:1.35}
-.zmf-ok{position:absolute;right:3cqw;top:2.4cqw;opacity:0;transform:scale(.85);font-family:'Cormorant Garamond',serif;font-weight:700;font-size:3cqw;letter-spacing:.08em;text-transform:uppercase;color:#8a6d2c;transition:opacity .35s,transform .35s}
+.zmf-b,.zmf-ok{display:inline-block;margin-top:3cqw;padding:1.6cqw 5cqw;border-radius:99px;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:3.4cqw;letter-spacing:.14em;text-transform:uppercase;transition:opacity .3s,background .3s}
+.zmf-b{border:1px solid #c9a24a;color:#8a6d2c;background:rgba(255,250,238,.7)}
+.zmf-ok{display:none;border:1px solid #b08a3e;color:#fff8e6;background:linear-gradient(180deg,#c9a24a,#9c7a26)}
 .zmf-c.on{background:rgba(255,236,190,.35);box-shadow:0 0 0 1.5px #c9a24a,0 0 20px rgba(255,210,130,.5)}
-.zmf-c.on .zmf-ok{opacity:1;transform:scale(1)}
+.zmf-c.on .zmf-ok{display:inline-block}.zmf-c.on .zmf-b{display:none}
 .zmf-f{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:3.9cqw;letter-spacing:.04em;color:#3a2a1a;line-height:1.4}
 </style>
 <script>
@@ -3279,7 +3281,7 @@ body,.wrap{background-color:#fffff0}
     if(window.zhSetDish)window.zhSetDish(c.dataset.k);});});
 })();
 </script>
-<script>window.ELY_LIMITE={"url": "https://boda-zuleyma-y-horlando.vercel.app", "base": "2027-03-01", "tz": "America/Chicago", "viejas": [["1 de marzo de 2027", "{d} de {mes} de {a}"], ["March 1, 2027", "{month} {d}, {a}"]]};</script>
+<script>window.ELY_LIMITE={"url": "https://boda-zuleyma-y-horlando.vercel.app", "base": "2027-02-01", "tz": "America/Chicago", "viejas": [["1 de marzo de 2027", "{d} de {mes} de {a}"], ["March 1, 2027", "{month} {d}, {a}"], ["1 de febrero de 2027", "{d} de {mes} de {a}"], ["February 1, 2027", "{month} {d}, {a}"]]};</script>
 <script>
 /* ELYSIUM FECHA LÍMITE v1 — todos los textos de la fecha límite siguen la fecha
    del panel Celestial: si la amplían desde el panel, la invitación la muestra sola.
