@@ -1019,13 +1019,14 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
   <!-- MENÚ -->
   <section id="menu" class="zm">
     <div class="zmf" id="zmf">
+      <svg class="zmf-q q1" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 40V16Q14 14 16 2H40M2 16Q3 3 16 2M5 5Q15 5 18 18Q5 15 5 5M18 18q5 0 7 5M18 18q0 5 5 7"/></svg><svg class="zmf-q q2" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 40V16Q14 14 16 2H40M2 16Q3 3 16 2M5 5Q15 5 18 18Q5 15 5 5M18 18q5 0 7 5M18 18q0 5 5 7"/></svg><svg class="zmf-q q3" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 40V16Q14 14 16 2H40M2 16Q3 3 16 2M5 5Q15 5 18 18Q5 15 5 5M18 18q5 0 7 5M18 18q0 5 5 7"/></svg><svg class="zmf-q q4" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 40V16Q14 14 16 2H40M2 16Q3 3 16 2M5 5Q15 5 18 18Q5 15 5 5M18 18q5 0 7 5M18 18q0 5 5 7"/></svg>
       <img class="zmf-logo" src="fotos/zh-logo.png" alt="Z&H" width="350" height="360">
       <h2 class="zmf-t" data-en="Our Menu">Nuestro Menú</h2>
       <i class="zmf-or"></i>
       <p class="zmf-k" data-en="Starter">Entrada</p>
       <p class="zmf-h" data-en="Organic green salad">Ensalada orgánica</p>
       <p class="zmf-s" data-en="With Italian dressing and dinner rolls.">Con aderezo italiano y panecillos.</p>
-      <i class="zmf-or zmf-or2"></i>
+      <i class="zmf-or zmf-cl"><svg viewBox="0 0 120 58" aria-hidden="true"><circle cx="60" cy="7" r="4"/><path d="M22 44a38 33 0 0 1 76 0z"/><path d="M33 38a28 24 0 0 1 17-18"/><path d="M12 45h96q-3 7-14 7H26q-11 0-14-7z"/></svg></i>
       <p class="zmf-k" data-en="Main course">Plato principal</p>
       <p class="zmf-s zmf-ae" data-en="Your choice">A elección</p>
       <button type="button" class="zmf-c" data-k="pollo" aria-pressed="false">
@@ -3106,6 +3107,13 @@ body,.wrap{background-color:#fffff0}
 .rsvp-toggle-btn{line-height:1.15}
 
 .zmf{position:relative;max-width:430px;margin:0 auto;padding:7% 8% 8%;container-type:inline-size;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#fffaf0 0%,#f8efdd 100%);box-shadow:0 0 0 1px rgba(184,146,62,.35) inset,0 0 0 7px rgba(255,250,238,.9) inset,0 0 0 8px rgba(184,146,62,.22) inset,0 18px 40px rgba(120,90,30,.12);-webkit-mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent),linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent),linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+.zmf-cl{opacity:1;margin:7cqw 6%;background:linear-gradient(90deg,transparent,#c9a24a 20%,#c9a24a 40%,transparent 40%,transparent 60%,#c9a24a 60%,#c9a24a 80%,transparent)}
+.zmf-cl:after{display:none}
+.zmf-cl svg{position:absolute;left:50%;top:50%;width:14cqw;transform:translate(-50%,-56%);fill:#fbf3e2;stroke:#b08a3e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.zmf-q{position:absolute;width:9cqw;height:9cqw;fill:none;stroke:#b8923e;stroke-width:1.1;opacity:.85;pointer-events:none}
+.zmf-q.q1{left:5cqw;top:6cqw}.zmf-q.q2{right:5cqw;top:6cqw;transform:scaleX(-1)}.zmf-q.q3{left:5cqw;bottom:6cqw;transform:scaleY(-1)}.zmf-q.q4{right:5cqw;bottom:6cqw;transform:scale(-1)}
+#rsvp-pases-num{font-variant-numeric:lining-nums!important}
+.zmf-f{padding:0 5cqw 4cqw}
 .zmf-logo{display:block;width:21cqw;height:auto;margin:0 auto 1cqw}
 .zmf-t{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic;font-size:9.4cqw;letter-spacing:.2em;text-transform:uppercase;color:#4a3820;line-height:1.1;padding-left:.2em}
 .zmf-or{display:block;height:1px;margin:4.5cqw 6% 4.5cqw;background:linear-gradient(90deg,transparent,#c9a24a 25%,#c9a24a 75%,transparent);position:relative;opacity:.8}
