@@ -641,7 +641,7 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 
   <!-- PASE · se llena con los datos del panel -->
   <section id="pase" class="zh-pase" hidden>
-    <span class="eyebrow" data-en="This invitation is for">Esta invitación es para</span>
+    <span class="eyebrow zh-pase-fr" data-en="Our joy will be even greater when we share it with you">Nuestra alegría será aún mayor al compartirla con ustedes</span>
     <p class="zh-pase-nm" id="paseNm"></p>
     <div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line"></div></div>
     <p class="zh-pase-n"><b id="paseN">1</b><span id="paseL"></span></p>
@@ -2718,6 +2718,7 @@ window.addEventListener('load',function(){setTimeout(startFx,1500);});
 
 /* Pase */
 .zh-pase{text-align:center;padding:58px 28px 8px;background:var(--bg)}
+.zh-pase-fr{display:block;max-width:330px;margin:0 auto 6px;line-height:1.55}
 .zh-pase-nm{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(26px,7.6vw,34px);line-height:1.25;color:var(--zh-ink);margin-top:2px}
 .zh-pase .orn{margin:16px auto}
 .zh-pase-n{display:flex;flex-direction:column;align-items:center}
