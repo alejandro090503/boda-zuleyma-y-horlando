@@ -641,7 +641,7 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 
   <!-- PASE · se llena con los datos del panel -->
   <section id="pase" class="zh-pase" hidden>
-    <span class="eyebrow zh-pase-fr" data-en="Our joy will be even greater when we share it with you">Nuestra alegría será aún mayor al compartirla con ustedes</span>
+    <span class="zh-pase-car" data-en="With special affection for">Con especial cariño para</span>
     <p class="zh-pase-nm" id="paseNm"></p>
     <div class="orn"><div class="orn-line"></div><div class="orn-diamond-sm"></div><div class="orn-diamond"></div><div class="orn-diamond-sm"></div><div class="orn-line"></div></div>
     <p class="zh-pase-n"><b id="paseN">1</b><span id="paseL"></span></p>
@@ -1094,6 +1094,7 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
       <p class="rsvp-text" data-en="We have reserved a special place for you.<br>With the wish to welcome you as you deserve, we invite you to confirm your attendance as soon as possible.">Hemos reservado un lugar especial para ti.<br>Con el deseo de recibirte como mereces, te invitamos a confirmar tu asistencia a la brevedad posible.</p>
       <div class="rsvp-limite"><span class="rl-a" data-en="Confirm your attendance<br>and secure your place before">Confirma tu asistencia<br>y asegura tu lugar antes del</span><span class="rl-f" data-en="February 1, 2027">1 de febrero de 2027</span></div>
       <p class="rsvp-nota" data-en="For organizational reasons, after this date we cannot guarantee places that have not been confirmed. We sincerely appreciate your understanding.">Por motivos de organización, después de esta fecha no podremos garantizar los lugares que no hayan sido confirmados. Agradecemos de corazón tu comprensión.</p>
+      <p class="rsvp-car" id="rsvp-car" style="display:none" data-en="With special affection for">Con especial cariño para</p>
       <p id="rsvp-name-display" style="display:none"></p>
 
       <div class="rsvp-divider">
@@ -1350,14 +1351,25 @@ gsap.registerPlugin(ScrollTrigger);
     feedbackEl.style.display = msg ? 'block' : 'none';
   }
 
+  function pintaLugares(){
+    var l = document.querySelector('#rsvp-pases-display .rsvp-pases-label'); if (!l) return;
+    var k = parseInt(pasesNumEl && pasesNumEl.textContent, 10) || 1, en = window.LANG === 'en';
+    l.removeAttribute('data-en');
+    l.textContent = k === 1 ? (en ? 'Seat reserved in your honor' : 'Lugar reservado en su honor') : (en ? 'Seats reserved in your honor' : 'Lugares reservados en su honor');
+  }
+  document.addEventListener('langchange', function(){ setTimeout(pintaLugares, 0); });
   function pintaEncabezado(){
     if (pasesNumEl) pasesNumEl.textContent = pasesAsignados;
+    pintaLugares();
     if (!nameDisplay) return;
+    var carEl = document.getElementById('rsvp-car');
     if (urlPara) {
       nameDisplay.textContent = urlPara;
       nameDisplay.style.display = 'block';
+      if (carEl) carEl.style.display = 'block';
     } else {
       nameDisplay.style.display = 'none';
+      if (carEl) carEl.style.display = 'none';
     }
   }
 
@@ -1444,6 +1456,7 @@ gsap.registerPlugin(ScrollTrigger);
     asig = d.nombres_asignados.map(function(n){ return String(n == null ? '' : n).trim(); }).filter(Boolean);
     pasesAsignados = asig.length;
     if (pasesNumEl) pasesNumEl.textContent = pasesAsignados;
+    pintaLugares();
     document.getElementById('rsvp-toggle').style.setProperty('display', 'none', 'important');
     contWrap.style.display = 'none'; fieldsEl.style.display = 'none';
     asigEl.style.display = 'flex';
@@ -2718,7 +2731,10 @@ window.addEventListener('load',function(){setTimeout(startFx,1500);});
 
 /* Pase */
 .zh-pase{text-align:center;padding:58px 28px 8px;background:var(--bg)}
-.zh-pase-fr{display:block;max-width:360px;margin:0 auto 8px;line-height:1.6;font-size:13.5px;letter-spacing:.2em;text-wrap:balance}
+.zh-pase-car,.rsvp-car{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(22px,6.2vw,27px);letter-spacing:.02em;line-height:1.3;color:#a8782a;text-align:center;margin:0 auto 8px}
+.rsvp-car{margin:14px auto 0}
+.rsvp-pases-label{letter-spacing:.2em!important;font-size:11px!important;line-height:1.5;text-align:center;max-width:290px}
+#rsvp-pases-display{flex-direction:column-reverse!important}
 .zh-pase-nm{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(26px,7.6vw,34px);line-height:1.25;color:var(--zh-ink);margin-top:2px}
 .zh-pase .orn{margin:16px auto}
 .zh-pase-n{display:flex;flex-direction:column;align-items:center}
