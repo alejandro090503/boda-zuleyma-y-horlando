@@ -586,13 +586,31 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 .zf-pase{margin:30px auto 6px;text-align:center}
 .zf-pase-t{font-family:'Italiana',serif;font-weight:400;font-size:clamp(27px,7.4vw,32px);line-height:1.2;color:var(--gold);margin:0 0 6px}
 .zf-pase-s{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:18px;color:var(--text);margin:0 0 16px}
-.zf-qr{display:inline-block;padding:14px;background:#fff;border:1.5px solid rgba(165,128,46,.55);border-radius:16px;box-shadow:0 12px 28px -14px rgba(110,80,20,.45)}
-.zf-qr img{display:block;width:220px;height:220px}
-.zf-guardar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:300px;min-height:52px;margin:20px auto 0;padding:12px 20px;border:1.5px solid #a5802e;border-radius:999px;background:linear-gradient(135deg,#c9a24e 0%,#efdca6 48%,#c9a24e 100%);color:#33260a;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:transform .15s}
+.mqr-carousel{position:relative;max-width:340px;margin:0 auto}
+.mqr-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 11%}
+.mqr-track::-webkit-scrollbar{display:none}
+.mqr-card{flex:0 0 78%;scroll-snap-align:center;background:#fff;border:1.5px solid rgba(165,128,46,.4);border-radius:14px;padding:16px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:scale(.92);opacity:.55;transition:transform .35s,opacity .35s;box-sizing:border-box}
+.mqr-card.is-active{transform:none;opacity:1}
+.mqr-img{display:block;width:176px;height:176px;margin:0 auto;border-radius:6px}
+.mqr-name{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.25;color:#1d1d1d;margin:10px 0 0;overflow-wrap:anywhere}
+.mqr-mesa{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:#8a6a22;margin:6px 0 0}
+.mqr-code{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:14.5px;color:#8a6a22;margin:9px 0 0}
+.mqr-code span{display:block;margin-top:3px;font-family:'Courier New',monospace;font-size:14px;letter-spacing:1.5px;text-transform:none;color:#1d1d1d}
+.mqr-nav{position:absolute;top:40%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:50%;border:1px solid rgba(165,128,46,.4);background:#fff;color:#8a6a22;font-size:18px;line-height:1;cursor:pointer}
+.mqr-nav--prev{left:-6px}.mqr-nav--next{right:-6px}
+.mqr-nav:disabled{opacity:0;pointer-events:none}
+.mqr-foot{margin-top:12px}
+.mqr-dots{display:flex;justify-content:center;gap:7px}
+.mqr-dots button{width:7px;height:7px;padding:0;border:0;border-radius:4px;background:rgba(165,128,46,.3);cursor:pointer;transition:width .3s,background .3s}
+.mqr-dots button.is-active{width:20px;background:#8a6a22}
+.mqr-count{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:16px;color:var(--text);margin:9px 0 0}
+.mqr-carousel.is-single .mqr-nav,.mqr-foot.is-single{display:none}
+.mqr-carousel.is-single .mqr-card{flex-basis:84%;transform:none;opacity:1}
+.zf-guardar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:240px;min-height:48px;margin:14px auto 0;padding:10px 14px;border:1.5px solid #a5802e;border-radius:999px;background:linear-gradient(135deg,#c9a24e 0%,#efdca6 48%,#c9a24e 100%);color:#33260a;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:transform .15s}
 .zf-guardar:active{transform:scale(.98)}
 .zf-guardar:disabled{opacity:.6}
 .zf-pase-n{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:17px;line-height:1.5;color:var(--text);max-width:310px;margin:16px auto 0}
-@media(max-width:350px){.zf-g3{grid-template-columns:1fr}.zf-qr img{width:190px;height:190px}}
+@media(max-width:350px){.zf-g3{grid-template-columns:1fr}.mqr-img{width:150px;height:150px}}
 .cel-msg textarea{font-style:italic}
 </style>
 </head>
@@ -1116,7 +1134,7 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
           <span id="rsvp-btn-text" >Confirmar asistencia</span>
         </button>
-        <p class="zf-pie" id="zf-pie" data-en="You will receive one QR code per family when you confirm.">Recibirán un código QR por familia al confirmar.</p>
+        <p class="zf-pie" id="zf-pie" data-en="Each confirmed guest will receive a QR code closer to the event.">Cada invitado confirmado recibirá su código QR cuando se acerque el evento.</p>
 
         <p id="rsvp-feedback"></p>
 
@@ -1134,16 +1152,18 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
         <button class="rsvp-editar-btn" id="rsvp-editar-btn" type="button" data-en="Change my answer">Modificar mi respuesta</button>
       </div>
 
-      <!-- Pase de acceso: un código QR por familia -->
+      <!-- Pases de acceso (fase 2 del panel): un código QR por persona confirmada -->
+      <p class="zf-pase-n" id="zf-espera" style="display:none" data-en="Your QR codes, one per guest, will appear here closer to the event. Please open your invitation again a few days before.">Sus códigos QR, uno por invitado, aparecerán aquí cuando se acerque el evento. Vuelvan a abrir su invitación unos días antes.</p>
       <div class="zf-pase" id="zf-pase" style="display:none">
         <h3 class="zf-pase-t" data-en="Your access pass">Tu pase de acceso</h3>
-        <p class="zf-pase-s" data-en="One QR code per family">Un código QR por familia</p>
-        <div class="zf-qr"><img id="zf-qr" width="220" height="220" alt=""></div>
-        <button class="zf-guardar" id="zf-guardar" type="button">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>
-          <span data-en="Save pass">Guardar pase</span>
-        </button>
-        <p class="zf-pase-n" id="zf-pase-n" data-en="Please show this pass upon arrival. Each guest will be checked in individually.">Presenten este pase al llegar. Cada invitado se registrará individualmente.</p>
+        <p class="zf-pase-s" data-en="One QR code per guest">Un código QR por invitado</p>
+        <div class="mqr-carousel" id="mqrCarousel">
+          <button class="mqr-nav mqr-nav--prev" id="mqrPrev" type="button" aria-label="Anterior">&lsaquo;</button>
+          <div class="mqr-track" id="mqrTrack"></div>
+          <button class="mqr-nav mqr-nav--next" id="mqrNext" type="button" aria-label="Siguiente">&rsaquo;</button>
+        </div>
+        <div class="mqr-foot" id="mqrFoot"><div class="mqr-dots" id="mqrDots"></div><p class="mqr-count" id="mqrCount"></p></div>
+        <p class="zf-pase-n" id="zf-pase-n" data-en="Each guest should show their own pass upon arrival.">Cada invitado presenta su propio pase al llegar.</p>
       </div>
 
       <div class="rsvp-cierre">
@@ -1189,12 +1209,27 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous"></script>
 <script src="sobre.js"></script>
 <script>
-/* ── Pase de acceso: un solo código QR por familia, se puede guardar como imagen ── */
+/* ── Pases de acceso: un código QR por persona; el panel los entrega al generarlos (fase 2) ── */
 window.ZHPase=(function(){
   var LIB='https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js';
-  var sec=document.getElementById('zf-pase'),img=document.getElementById('zf-qr'),btn=document.getElementById('zf-guardar');
+  var $=function(id){return document.getElementById(id);},sec=$('zf-pase'),track=$('mqrTrack'),dots=$('mqrDots');
   if(!sec)return{pintar:function(){},ocultar:function(){}};
-  var gen=0,datos=null,archivo=null;
+  var gen=0,cards=[],idx=0,raf=0;
+  function irA(i,suave){var c=cards[i];if(!c)return;track.scrollTo({left:c.offsetLeft-(track.clientWidth-c.clientWidth)/2,behavior:suave===false?'auto':'smooth'});}
+  function marcar(){
+    if(!cards.length)return;
+    var centro=track.scrollLeft+track.clientWidth/2,mejor=0,dist=Infinity;
+    cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.clientWidth/2-centro);if(d<dist){dist=d;mejor=i;}});
+    idx=mejor;
+    cards.forEach(function(c,i){c.classList.toggle('is-active',i===mejor);});
+    Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('is-active',k===mejor);});
+    document.getElementById('mqrCount').textContent=(window.LANG==='en'?'Pass '+(mejor+1)+' of '+cards.length:'Pase '+(mejor+1)+' de '+cards.length);
+    document.getElementById('mqrPrev').disabled=mejor===0;
+    document.getElementById('mqrNext').disabled=mejor===cards.length-1;
+  }
+  track.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;marcar();});},{passive:true});
+  document.getElementById('mqrPrev').addEventListener('click',function(){irA(Math.max(0,idx-1));});
+  document.getElementById('mqrNext').addEventListener('click',function(){irA(Math.min(cards.length-1,idx+1));});
   function en(){return window.LANG==='en';}
   function lib(cb){
     if(window.QRCode)return cb();
@@ -1206,7 +1241,7 @@ window.ZHPase=(function(){
   function carga(src){return new Promise(function(ok,mal){var i=new Image();i.onload=function(){ok(i);};i.onerror=mal;i.src=src;});}
   /* Parte un texto en renglones que quepan en el ancho */
   function renglones(x,t,w){var out=[],l='';String(t).split(/\s+/).forEach(function(p){var n=l?l+' '+p:p;if(x.measureText(n).width>w&&l){out.push(l);l=p;}else l=n;});if(l)out.push(l);return out;}
-  function dibuja(qr){
+  function dibuja(qr,datos){
     var W=1080,H=1935,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
     var fuentes=document.fonts?Promise.all(["72px 'Great Vibes'","600 60px 'Cormorant Garamond'","italic 500 36px 'Cormorant Garamond'","46px 'Italiana'"].map(function(f){return document.fonts.load(f).catch(function(){});})):Promise.resolve();
     return Promise.all([carga('marcos/marco-padres.jpg').catch(function(){return null;}),carga(qr),fuentes]).then(function(r){
@@ -1217,43 +1252,60 @@ window.ZHPase=(function(){
       x.strokeStyle='#b8923f';x.lineWidth=3;x.strokeRect(X+16,Y+16,A-32,B-32);x.lineWidth=1.2;x.strokeRect(X+27,Y+27,A-54,B-54);
       var y=Y+128;x.fillStyle='#8a6a22';x.font="78px 'Great Vibes',cursive";x.fillText('Zuleyma & Horlando',W/2,y);
       x.fillStyle='#4c4433';x.font="italic 500 34px 'Cormorant Garamond',serif";y+=58;x.fillText(en()?'Saturday, April 3, 2027':'Sábado, 3 de abril de 2027',W/2,y);
-      var tam=64,ls;do{x.font="600 "+tam+"px 'Cormorant Garamond',serif";ls=renglones(x,datos.familia,A-150);tam-=4;}while(ls.length>2&&tam>34);
+      var tam=64,ls;do{x.font="600 "+tam+"px 'Cormorant Garamond',serif";ls=renglones(x,datos.nombre,A-150);tam-=4;}while(ls.length>2&&tam>34);
       x.fillStyle='#2b2519';y+=92;ls.slice(0,3).forEach(function(l,i){if(i)y+=tam+8;x.fillText(l,W/2,y);});
       var q=470;y+=44;x.fillStyle='#fff';x.fillRect((W-q)/2-20,y,q+40,q+40);x.strokeStyle='rgba(165,128,46,.6)';x.lineWidth=2;x.strokeRect((W-q)/2-20,y,q+40,q+40);
       x.imageSmoothingEnabled=false;x.drawImage(r[1],(W-q)/2,y+20,q,q);y+=q+40+66;
       x.fillStyle='#8a6a22';x.font="46px 'Italiana',serif";x.fillText(en()?'Access pass':'Pase de acceso',W/2,y);
       x.fillStyle='#4c4433';x.font="600 34px 'Cormorant Garamond',serif";y+=50;
-      x.fillText(datos.n===1?(en()?'1 confirmed seat':'1 lugar confirmado'):datos.n+(en()?' confirmed seats':' lugares confirmados'),W/2,y);
+      x.fillText(datos.familia+(datos.mesa?(en()?' · Table ':' · Mesa ')+datos.mesa:''),W/2,y,A-110);
       x.font="italic 500 32px 'Cormorant Garamond',serif";y+=50;
       renglones(x,document.getElementById('zf-pase-n').textContent,A-190).forEach(function(l){x.fillText(l,W/2,y);y+=40;});
       return new Promise(function(ok){c.toBlob(ok,'image/png');});
     });
   }
-  function nombreArchivo(){return (en()?'Pass ':'Pase ')+datos.familia.replace(/[\\\/:*?"<>|]+/g,' ').trim()+' - Zuleyma y Horlando.png';}
-  function pintar(codigo,familia,n){
-    var g=++gen;archivo=null;
-    if(!codigo){datos=null;sec.style.display='none';return;}
-    datos={codigo:codigo,familia:familia,n:n};sec.style.display='block';btn.disabled=true;
-    img.alt=(en()?'Access QR code for ':'Código QR de acceso de ')+familia;
+  function nombreArchivo(n){return (en()?'Pass ':'Pase ')+n.replace(/[\\\/:*?"<>|]+/g,' ').trim()+' - Zuleyma y Horlando.png';}
+  function baja(a){var u=URL.createObjectURL(a),l=document.createElement('a');l.href=u;l.download=a.name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u);},60000);}
+  function guarda(a){
+    if(!a)return;
+    /* En el celular se abre la hoja del sistema, con "Guardar imagen" */
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[a]})){
+      navigator.share({files:[a]}).catch(function(e){if(!e||e.name!=='AbortError')baja(a);});
+    }else baja(a);
+  }
+  function el(t,c,x){var e=document.createElement(t);e.className=c;if(x)e.textContent=x;return e;}
+  function pintar(qrs,familia){
+    var g=++gen;track.innerHTML='';dots.innerHTML='';cards=[];
+    if(!qrs||!qrs.length){sec.style.display='none';return;}
+    sec.style.display='block';
+    $('mqrPrev').setAttribute('aria-label',en()?'Previous':'Anterior');$('mqrNext').setAttribute('aria-label',en()?'Next':'Siguiente');
+    var uno=qrs.length<2;$('mqrCarousel').classList.toggle('is-single',uno);$('mqrFoot').classList.toggle('is-single',uno);
     lib(function(){
       if(g!==gen)return;
-      window.QRCode.toDataURL(codigo,{width:940,margin:1,errorCorrectionLevel:'M',color:{dark:'#2b2110',light:'#FFFFFF'}},function(err,url){
-        if(err||g!==gen)return;img.src=url;
-        dibuja(url).then(function(b){if(g!==gen||!b)return;archivo=new File([b],nombreArchivo(),{type:'image/png'});btn.disabled=false;}).catch(function(){
-          /* Sin la imagen completa se guarda al menos el código */
-          if(g!==gen)return;fetch(url).then(function(r){return r.blob();}).then(function(b){archivo=new File([b],nombreArchivo(),{type:'image/png'});btn.disabled=false;});});
+      var turno=Promise.resolve();
+      qrs.forEach(function(q,i){
+        var nombre=String(q.nombre_persona||''),card=el('div','mqr-card'),img=el('img','mqr-img');
+        img.alt=(en()?'Access QR code for ':'Código QR de acceso de ')+nombre;card.appendChild(img);
+        card.appendChild(el('p','mqr-name',nombre));
+        if(q.mesa)card.appendChild(el('p','mqr-mesa',(en()?'Table ':'Mesa ')+q.mesa));
+        var cod=el('p','mqr-code',en()?'Backup code':'Código de respaldo');cod.appendChild(el('span','',q.codigo));card.appendChild(cod);
+        var btn=el('button','zf-guardar',en()?'Save pass':'Guardar pase'),archivo=null;btn.type='button';btn.disabled=true;
+        btn.addEventListener('click',function(){guarda(archivo);});card.appendChild(btn);
+        card.addEventListener('click',function(e){if(i!==idx&&e.target!==btn)irA(i);});
+        track.appendChild(card);cards.push(card);
+        var dot=el('button','');dot.type='button';dot.setAttribute('aria-label',nombre);dot.addEventListener('click',function(){irA(i);});dots.appendChild(dot);
+        window.QRCode.toDataURL(q.codigo,{width:940,margin:1,errorCorrectionLevel:'M',color:{dark:'#2b2110',light:'#FFFFFF'}},function(err,url){
+          if(err||g!==gen)return;img.src=url;
+          var listo=function(b){if(g!==gen||!b)return;archivo=new File([b],nombreArchivo(nombre),{type:'image/png'});btn.disabled=false;};
+          /* Una imagen a la vez, para no cargar de más al celular. Si falla, se guarda al menos el código */
+          turno=turno.then(function(){if(g===gen)return dibuja(url,{nombre:nombre,familia:familia,mesa:q.mesa}).then(listo);})
+            .catch(function(){return fetch(url).then(function(r){return r.blob();}).then(listo);}).catch(function(){});
+        });
       });
+      idx=0;requestAnimationFrame(function(){irA(0,false);marcar();});
     });
   }
-  function baja(){var u=URL.createObjectURL(archivo),a=document.createElement('a');a.href=u;a.download=archivo.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},60000);}
-  btn.addEventListener('click',function(){
-    if(!archivo)return;
-    /* En el celular se abre la hoja del sistema, con "Guardar imagen" */
-    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[archivo]})){
-      navigator.share({files:[archivo]}).catch(function(e){if(!e||e.name!=='AbortError')baja();});
-    }else baja();
-  });
-  return{pintar:pintar,ocultar:function(){gen++;sec.style.display='none';},repintar:function(){if(datos&&sec.style.display!=='none')pintar(datos.codigo,datos.familia,datos.n);}};
+  return{pintar:pintar,ocultar:function(){gen++;sec.style.display='none';}};
 })();
 </script>
 <script>
@@ -1308,7 +1360,7 @@ gsap.registerPlugin(ScrollTrigger);
   function busca(m, n){ n = n.trim().toLowerCase(); var k = Object.keys(m || {}).filter(function(x){ return x.trim().toLowerCase() === n; })[0]; return k === undefined ? '' : m[k]; }
 
   /* Un lugar por pase: n nombre · c categoría · a 'yes'/'no' · p platillo */
-  var lugares = [], bloqueado = false, listo = false, codigo = null, respuesta = '';
+  var lugares = [], bloqueado = false, listo = false, qrs = [], respuesta = '';
   var $ = function(id){ return document.getElementById(id); };
   var nameDisplay = $('rsvp-name-display'), pasesNumEl = $('rsvp-pases-num'), dispEl = $('rsvp-pases-display');
   var listaEl = $('zf-lista'), insEl = $('zf-ins'), msgEl = $('celMensaje'), msgWrap = $('celMsgWrap'), pieEl = $('zf-pie');
@@ -1413,12 +1465,14 @@ gsap.registerPlugin(ScrollTrigger);
     bandejaEl.style.display = 'none';
     graciasEl.style.display = 'block';
     editarBtn.style.display = cerrado() ? 'none' : 'inline-block';
-    ZHPase.pintar(respuesta === 'confirmado' ? codigo : null, urlPara, g.length);
+    /* Fase 1 del panel: aún no hay código. Aparece cuando los novios generan los QRs */
+    $('zf-espera').style.display = (respuesta === 'confirmado' && !qrs.length) ? 'block' : 'none';
+    ZHPase.pintar(respuesta === 'confirmado' ? qrs : [], urlPara);
     setFeedback(''); refresca();
   }
   editarBtn.addEventListener('click', function(){
     if (cerrado()) return;
-    graciasEl.style.display = 'none'; ZHPase.ocultar();
+    graciasEl.style.display = 'none'; $('zf-espera').style.display = 'none'; ZHPase.ocultar();
     bandejaEl.style.display = 'block'; setFeedback(''); pintaLista();
     if (insEl) insEl.scrollIntoView({block:'center', behavior:'smooth'});
   });
@@ -1464,7 +1518,7 @@ gsap.registerPlugin(ScrollTrigger);
         /* El panel manda la verdad: nombre y pases de AHORA, no los que llevaba el link */
         if (d.nombre) urlPara = String(d.nombre);
         if (typeof d.pases === 'number' && d.pases > 0) pases = Math.min(50, d.pases + (d.pases_menores || 0));
-        bloqueado = !!d.bloqueado; codigo = resp.codigo_familia || null;
+        bloqueado = !!d.bloqueado; qrs = resp.qrs || [];
         if (msgEl && d.mensaje) msgEl.value = d.mensaje;
         carga(d); listo = true; confirmBtn.disabled = false;
         pintaEncabezado(); pintaBoton(); pintaLista();
@@ -1530,7 +1584,7 @@ gsap.registerPlugin(ScrollTrigger);
       confirmBtn.disabled = false;
       /* Solo se da por registrada si el panel la guardó de verdad */
       if (res.ok && res.d && res.d.ok) {
-        respuesta = estado; codigo = res.d.codigo_familia || null;
+        respuesta = estado; qrs = res.d.qrs || [];
         pintaBoton(); mostrarGracias();
         graciasEl.scrollIntoView({block:'center', behavior:'smooth'});
         return;
@@ -2086,17 +2140,32 @@ body.zh-menu-open #musicFab{opacity:0;pointer-events:none}
   }
 
   function confetti(){
+    /* Pétalos blancos que caen despacio (reemplaza al confeti dorado) */
     if(reduce)return;
+    var old=document.getElementById('zhConfetti');if(old)old.remove();
     var cv=document.createElement('canvas');cv.id='zhConfetti';document.body.appendChild(cv);
     var dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;
     var x=cv.getContext('2d');x.scale(dpr,dpr);
-    var cols=['#c9a24a','#f7e7ce','#ffffff','#e6c97a','#8a6f2f'],P=[];
-    for(var i=0;i<110;i++)P.push({x:W/2+(Math.random()-.5)*80,y:H*.55,vx:(Math.random()-.5)*9,vy:-6-Math.random()*8,r:3+Math.random()*4,c:cols[i%5],a:Math.random()*6,s:(Math.random()-.5)*.3});
+    var P=[],N=W<600?46:70,DUR=7200;
+    for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:-30-Math.random()*H*.45,d:Math.random()*1900,r:9+Math.random()*10,vy:.9+Math.random()*1.3,sw:.5+Math.random()*1.1,ph:Math.random()*6.28,a:Math.random()*6.28,s:(Math.random()-.5)*.03,fl:Math.random()*6.28,fs:.03+Math.random()*.05,t:Math.random()});
+    function petal(r){x.beginPath();x.moveTo(0,-r);x.bezierCurveTo(r*.95,-r*.7,r*.85,r*.55,0,r);x.bezierCurveTo(-r*.85,r*.55,-r*.95,-r*.7,0,-r);x.closePath();}
     var t0=performance.now();
     (function f(t){
-      x.clearRect(0,0,W,H);
-      P.forEach(function(p){p.vy+=.22;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.strokeStyle='rgba(138,111,47,.35)';x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.strokeRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});
-      if(t-t0<3200)requestAnimationFrame(f);else cv.remove();
+      var el=t-t0;x.clearRect(0,0,W,H);
+      P.forEach(function(p){
+        if(el<p.d)return;
+        p.y+=p.vy;p.ph+=.018;p.x+=Math.sin(p.ph)*p.sw;p.a+=p.s;p.fl+=p.fs;
+        var f=Math.abs(Math.cos(p.fl))*.75+.25,fade=Math.min(1,Math.max(0,(DUR-el)/1400));
+        if(fade<=0||p.y>H+30)return;
+        x.save();x.globalAlpha=fade*.96;x.translate(p.x,p.y);x.rotate(p.a);x.scale(1,f);
+        var g=x.createRadialGradient(-p.r*.2,-p.r*.3,p.r*.1,0,0,p.r*1.1);
+        g.addColorStop(0,'#ffffff');g.addColorStop(.7,p.t>.5?'#fbf6ec':'#f6efe2');g.addColorStop(1,'#e9dec8');
+        x.shadowColor='rgba(120,100,60,.18)';x.shadowBlur=5;x.shadowOffsetY=2;
+        x.fillStyle=g;petal(p.r);x.fill();x.shadowColor='transparent';
+        x.strokeStyle='rgba(176,150,100,.28)';x.lineWidth=.6;x.stroke();
+        x.restore();
+      });
+      if(el<DUR)requestAnimationFrame(f);else cv.remove();
     })(t0);
   }
 
