@@ -1032,19 +1032,17 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
       <i class="zmf-or zmf-cl"><svg viewBox="0 0 120 58" aria-hidden="true"><circle cx="60" cy="7" r="4"/><path d="M22 44a38 33 0 0 1 76 0z"/><path d="M33 38a28 24 0 0 1 17-18"/><path d="M12 45h96q-3 7-14 7H26q-11 0-14-7z"/></svg></i>
       <p class="zmf-k" data-en="Main course">Plato principal</p>
       <p class="zmf-s zmf-ae" data-en="Your choice">A elección</p>
-      <button type="button" class="zmf-c" data-k="pollo" aria-pressed="false">
+      <div class="zmf-c">
         <span class="zmf-w" data-en="The bride's choice">La elección de <em data-en="the bride">la novia</em></span>
         <span class="zmf-d" data-en="Creamy grilled chicken breast">Pechuga de pollo en salsa cremosa</span>
         <span class="zmf-x" data-en="Grilled, bathed in a soft creamy sauce, with green spaghetti.">A la parrilla, bañada en una suave salsa cremosa, con espagueti verde.</span>
-        <span class="zmf-b" data-en="Choose this dish">Elegir este platillo</span><span class="zmf-ok" data-en="✓ Chosen">✓ Elegido</span>
-      </button>
+      </div>
       <i class="zmf-or zmf-or2"></i>
-      <button type="button" class="zmf-c" data-k="steak" aria-pressed="false">
+      <div class="zmf-c">
         <span class="zmf-w" data-en="The groom's choice">La elección del <em data-en="groom">novio</em></span>
         <span class="zmf-d" data-en="Skirt steak with chimichurri">Arrachera con chimichurri</span>
         <span class="zmf-x" data-en="Grilled beef cut, enhanced with chimichurri, served with roasted potatoes.">Corte de res a la parrilla, realzado con chimichurri, acompañado de papas al horno.</span>
-        <span class="zmf-b" data-en="Choose this dish">Elegir este platillo</span><span class="zmf-ok" data-en="✓ Chosen">✓ Elegido</span>
-      </button>
+      </div>
       <i class="zmf-or zmf-or2"></i>
       <p class="zmf-k" data-en="Children's menu">Menú infantil</p>
       <p class="zmf-h" data-en="Chicken Alfredo pasta">Pasta Alfredo con pollo</p>
@@ -1368,14 +1366,17 @@ gsap.registerPlugin(ScrollTrigger);
     c.appendChild(inp);
     var cambia = function(campo, v){ return function(){ L[campo] = v; var idx = Array.prototype.indexOf.call(c.querySelectorAll('.zf-b'), document.activeElement);
       var nueva = tarjeta(i); c.replaceWith(nueva); if (idx >= 0) { var f = nueva.querySelectorAll('.zf-b')[idx]; if (f) f.focus({preventScroll:true}); } refresca(); }; };
-    var tc = T('Categoría del invitado','Guest category'); c.appendChild(parr('zf-lbl', tc));
-    var g = grupo('zf-g3', tc);
-    CATS.forEach(function(k){ g.appendChild(boton(T(k.es,k.en), T(k.e,k.ee), L.c === k.k, cambia('c', k.k))); });
-    c.appendChild(g);
     var a = grupo('zf-g2', T('Asistencia','Attendance'));
     a.appendChild(boton(T('Sí, asistiré','Yes, I will attend'), '', L.a === 'yes', cambia('a','yes')));
     a.appendChild(boton(T('No podré asistir',"I can't attend"), '', L.a === 'no', cambia('a','no')));
     c.appendChild(a);
+    /* La categoría solo se pregunta a quien sí asistirá; después, su platillo */
+    if (L.a === 'yes') {
+      var tc = T('Categoría del invitado','Guest category'); c.appendChild(parr('zf-lbl', tc));
+      var g = grupo('zf-g3', tc);
+      CATS.forEach(function(k){ g.appendChild(boton(T(k.es,k.en), T(k.e,k.ee), L.c === k.k, cambia('c', k.k))); });
+      c.appendChild(g);
+    }
     if (L.a === 'yes' && L.c === 'adulto') {
       var tp = T('Elige tu platillo','Choose your entrée'); c.appendChild(parr('zf-lbl', tp));
       var d = grupo('zf-g2', tp);
@@ -1393,12 +1394,6 @@ gsap.registerPlugin(ScrollTrigger);
     lugares.forEach(function(_, i){ listaEl.appendChild(tarjeta(i)); });
     refresca();
   }
-  /* Desde la sección del menú: propone ese platillo a quien aún no elige */
-  window.zhSetDish = function(k){
-    lugares.forEach(function(L){ if (!L.p) L.p = k; });
-    if (listo && !cerrado()) pintaLista();
-  };
-
   function van(){ return lugares.filter(function(L){ return L.a === 'yes' && L.n.trim(); }); }
   function mostrarGracias(){
     var g = van();
@@ -2928,16 +2923,11 @@ body,.wrap{background-color:#fffff0}
 .zmf-h{margin:1.6cqw 0 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:6.4cqw;color:#3a2a1a;line-height:1.15}
 .zmf-s{margin:1.4cqw 0 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:3.7cqw;letter-spacing:.04em;color:#4a3a28;line-height:1.35}
 .zmf-ae{font-size:4.6cqw;letter-spacing:.14em;margin-top:1cqw}
-.zmf-c{position:relative;display:block;width:100%;margin:0;padding:3cqw 3cqw 3.4cqw;border:0;background:none;cursor:pointer;border-radius:14px;transition:box-shadow .4s,background .4s;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit}
+.zmf-c{position:relative;display:block;width:100%;margin:0;padding:3cqw 3cqw 3.4cqw;}
 .zmf-w{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:3.5cqw;letter-spacing:.2em;text-transform:uppercase;color:#b08a3e}
 .zmf-w em{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;text-transform:none;font-size:6.6cqw;letter-spacing:.02em;color:#a9843a;vertical-align:-.6cqw}
 .zmf-d{display:block;margin-top:2cqw;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:6.2cqw;color:#3a2a1a;line-height:1.15}
 .zmf-x{display:block;margin-top:1.4cqw;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:3.7cqw;letter-spacing:.03em;color:#4a3a28;line-height:1.35}
-.zmf-b,.zmf-ok{display:inline-block;margin-top:3cqw;padding:1.6cqw 5cqw;border-radius:99px;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:3.4cqw;letter-spacing:.14em;text-transform:uppercase;transition:opacity .3s,background .3s}
-.zmf-b{border:1px solid #c9a24a;color:#8a6d2c;background:rgba(255,250,238,.7)}
-.zmf-ok{display:none;border:1px solid #b08a3e;color:#fff8e6;background:linear-gradient(180deg,#c9a24a,#9c7a26)}
-.zmf-c.on{background:rgba(255,236,190,.35);box-shadow:0 0 0 1.5px #c9a24a,0 0 20px rgba(255,210,130,.5)}
-.zmf-c.on .zmf-ok{display:inline-block}.zmf-c.on .zmf-b{display:none}
 .zmf-f{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:3.9cqw;letter-spacing:.04em;color:#3a2a1a;line-height:1.4}
 </style>
 <script>
@@ -3090,10 +3080,7 @@ body,.wrap{background-color:#fffff0}
 </script>
 <script>
 /* Menú funcional: tocar un platillo lo marca y lo propone en la confirmación de asistencia */
-(function(){var m=document.getElementById('zmf');if(!m)return;var cs=[].slice.call(m.querySelectorAll('.zmf-c'));
-  cs.forEach(function(c){c.addEventListener('click',function(){cs.forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
-    if(window.zhSetDish)window.zhSetDish(c.dataset.k);});});
-})();
+
 </script>
 <script>window.ELY_LIMITE={"url": "https://boda-zuleyma-y-horlando.vercel.app", "base": "2027-02-01", "tz": "America/Chicago", "viejas": [["1 de marzo de 2027", "{d} de {mes} de {a}"], ["March 1, 2027", "{month} {d}, {a}"], ["1 de febrero de 2027", "{d} de {mes} de {a}"], ["February 1, 2027", "{month} {d}, {a}"]]};</script>
 <script>
