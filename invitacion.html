@@ -1111,7 +1111,7 @@ body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',ser
       <p class="rsvp-text" data-en="It will be a privilege to share with you the joy and blessing of our marriage.">Será un privilegio compartir contigo la alegría y la bendición de nuestra unión matrimonial.</p>
       <div class="rsvp-divider"><svg width="16" height="16" viewBox="0 0 24 24" fill="#a5802e" aria-hidden="true"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg></div>
       <p class="rsvp-text" data-en="We have reserved a special place for you.<br>With the wish to welcome you as you deserve, we invite you to confirm your attendance as soon as possible.">Hemos reservado un lugar especial para ti.<br>Con el deseo de recibirte como mereces, te invitamos a confirmar tu asistencia a la brevedad posible.</p>
-      <div class="rsvp-limite"><span class="rl-a" data-en="Confirm your attendance<br>and secure your place before">Confirma tu asistencia<br>y asegura tu lugar antes del</span><span class="rl-f" data-en="February 1, 2027">1 de febrero de 2027</span></div>
+      <div class="rsvp-limite"><span class="rl-a" data-en="Confirm your attendance<br>and secure your place before">Confirma tu asistencia<br>y asegura tu lugar antes del</span><span class="rl-f" data-en="February 3, 2027">3 de febrero de 2027</span></div>
       <p class="rsvp-nota" data-en="For organizational reasons, after this date we cannot guarantee places that have not been confirmed. We sincerely appreciate your understanding.">Por motivos de organización, después de esta fecha no podremos garantizar los lugares que no hayan sido confirmados. Agradecemos de corazón tu comprensión.</p>
       <p class="rsvp-car" id="rsvp-car" style="display:none" data-en="With special affection for">Con especial cariño para</p>
       <p id="rsvp-name-display" style="display:none"></p>
@@ -1319,8 +1319,8 @@ gsap.registerPlugin(ScrollTrigger);
   function T(es,en){ return (window.LANG==='en') ? en : es; }
   var PANEL_API = 'https://panel-invitados-qr.vercel.app/api/confirmar'; // panel Celestial
   var RSVP_URL  = 'https://boda-zuleyma-y-horlando.vercel.app';
-  /* Respaldo (1 de febrero de 2027, hora de Texas): la fecha real la manda el panel y la sigue si la amplían */
-  var DEADLINE  = new Date('2027-02-01T23:59:59-06:00');
+  /* Respaldo (3 de febrero de 2027, hora de Texas): la fecha real la manda el panel y la sigue si la amplían */
+  var DEADLINE  = new Date('2027-02-03T23:59:59-06:00');
   var frozen    = Date.now() > DEADLINE.getTime();
   var ROJO      = '#a5462e';
 
@@ -3152,7 +3152,7 @@ body,.wrap{background-color:#fffff0}
 /* Menú funcional: tocar un platillo lo marca y lo propone en la confirmación de asistencia */
 
 </script>
-<script>window.ELY_LIMITE={"url": "https://boda-zuleyma-y-horlando.vercel.app", "base": "2027-02-01", "tz": "America/Chicago", "viejas": [["1 de marzo de 2027", "{d} de {mes} de {a}"], ["March 1, 2027", "{month} {d}, {a}"], ["1 de febrero de 2027", "{d} de {mes} de {a}"], ["February 1, 2027", "{month} {d}, {a}"]]};</script>
+<script>window.ELY_LIMITE={"url": "https://boda-zuleyma-y-horlando.vercel.app", "base": "2027-02-03", "tz": "America/Chicago", "viejas": [["1 de marzo de 2027", "{d} de {mes} de {a}"], ["March 1, 2027", "{month} {d}, {a}"], ["1 de febrero de 2027", "{d} de {mes} de {a}"], ["February 1, 2027", "{month} {d}, {a}"]]};</script>
 <script>
 /* ELYSIUM FECHA LÍMITE v1 — todos los textos de la fecha límite siguen la fecha
    del panel Celestial: si la amplían desde el panel, la invitación la muestra sola.
